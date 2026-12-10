@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MedExACT 2027: a BioNLP shared task at ACL in Kyoto, Japan, for extracting and classifying medical decisions from clinical narratives.">
+  <meta name="theme-color" content="#143e38">
+  <title>MedExACT 2027 · BioNLP Shared Task at ACL</title>
+  <style>
+    :root {
+      --ink: #173b35;
+      --text: #314a45;
+      --muted: #586c65;
+      --green: #1b6556;
+      --green-dark: #123e34;
+      --mint: #e3eee4;
+      --paper: #f8f8f2;
+      --white: #fff;
+      --line: #d8e0d7;
+      --orange: #b14a29;
+      --peach: #f9e4d9;
+      --blue: #255f78;
+      --blue-light: #e8f0f4;
+      --width: 1180px;
+      --radius: 18px;
+      --shadow: 0 12px 36px rgba(23,59,53,.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 102px; }
+    body { margin: 0; color: var(--text); background: var(--paper); font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--green-dark); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    img, svg { max-width: 100%; }
+    p, ul, ol { margin: 0 0 1.1rem; }
+    h1, h2, h3, h4 { color: var(--ink); line-height: 1.17; margin: 0; text-wrap: balance; }
+    h2 { font-size: clamp(1.9rem,3.2vw,2.65rem); font-weight: 700; letter-spacing: -.045em; }
+    h3 { font-size: 1.17rem; letter-spacing: -.02em; }
+    strong { color: var(--ink); font-weight: 650; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #b14a29; outline-offset: 5px; }
+    .container { width: min(var(--width),calc(100% - 72px)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-150%); padding: 10px 18px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248,248,242,.97); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; background: var(--ink); border-radius: 9px; color: #e9f1df; font-weight: 750; font-size: 19px; }
+    .brand-name { display: block; font-size: 18px; font-weight: 730; letter-spacing: -.04em; line-height: 1.25; }
+    .brand-name span { font-weight: 400; color: var(--muted); margin-left: 4px; }
+    .brand-subtitle { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+    .site-nav { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 600; }
+    .site-nav a { color: var(--text); text-decoration: none; white-space: nowrap; }
+    .site-nav a:hover, .site-nav a[aria-current="location"] { color: var(--green); text-decoration: underline; text-underline-offset: 7px; }
+    .site-nav .nav-cta { background: var(--ink); color: var(--white); border-radius: 7px; padding: 8px 14px; text-decoration: none; }
+    .site-nav .nav-cta:hover { background: var(--green); color: var(--white); text-decoration: none; }
+    .nav-toggle { display: none; border: 1px solid var(--line); color: var(--ink); border-radius: 7px; background: transparent; padding: 7px 12px; font-size: 13px; }
+    .eyebrow { display: block; text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--green); margin-bottom: 18px; }
+    .hero { overflow: hidden; padding: 65px 0 0; position: relative; background: radial-gradient(ellipse at 86% 15%, #edf0df 0%, transparent 46%); }
+    .hero-layout { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 62px; padding-bottom: 56px; }
+    .hero .eyebrow { display: flex; align-items: center; gap: 9px; }
+    .status-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+    .hero h1 { font-size: clamp(3.8rem,6.5vw,5.6rem); font-weight: 730; letter-spacing: -.075em; margin-bottom: 22px; }
+    .hero h1 span { display: block; color: var(--green); font-weight: 400; letter-spacing: -.07em; margin-top: -6px; }
+    .hero-title { font-size: clamp(1.15rem,1.8vw,1.4rem); font-weight: 500; color: var(--ink); line-height: 1.4; max-width: 520px; margin-bottom: 18px; }
+    .hero-description { max-width: 495px; color: var(--muted); font-size: 15px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--ink); margin: 25px 0 22px; }
+    .meta-item { display: inline-flex; gap: 7px; align-items: center; }
+    .icon { width: 17px; height: 17px; flex: 0 0 17px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--green); border-radius: 8px; padding: 11px 19px; font-size: 13px; line-height: 1.5; font-weight: 650; text-decoration: none; color: var(--green); background: transparent; min-height: 44px; }
+    .button:hover { background: #ebefe6; color: var(--green-dark); }
+    .button-primary { color: var(--white); background: var(--green); }
+    .button-primary:hover { color: var(--white); background: var(--green-dark); }
+    .hero-footnote { font-size: 11px; color: var(--muted); margin-top: 14px; }
+    .example-window { position: relative; background: var(--white); border: 1px solid #d2ddd1; border-radius: 18px; box-shadow: 12px 18px 0 -3px #e6ecde, var(--shadow); transform: rotate(1deg); }
+    .window-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 22px; border-bottom: 1px solid #e6ebe3; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .09em; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d7dfd2; }
+    .example-body { padding: 29px 28px 27px; }
+    .small-label { font-size: 10px; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); font-weight: 650; }
+    .example-text { margin: 14px 0 21px; padding: 0; font-size: clamp(1.1rem,1.8vw,1.36rem); line-height: 2; letter-spacing: -.02em; color: var(--ink); }
+    .example-text mark { color: #174d3a; background: #e3efdd; border-radius: 4px; padding: 2px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .example-text mark.contact { color: #873d29; background: var(--peach); }
+    .transform-indicator { display: flex; align-items: center; gap: 12px; color: #728274; padding: 0 0 20px; font-size: 11px; }
+    .transform-indicator::before, .transform-indicator::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .decision-row { display: flex; align-items: flex-start; gap: 13px; border-top: 1px solid #e8ede6; padding: 12px 0; font-size: 12px; }
+    .decision-row:last-child { padding-bottom: 0; }
+    .decision-number { color: #718275; font-family: "SFMono-Regular",Consolas,monospace; font-size: 10px; padding-top: 3px; }
+    .decision-detail { flex: 1; }
+    .decision-detail strong { font-size: 12px; font-weight: 650; }
+    .decision-detail span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .decision-pill { font-size: 10px; border-radius: 20px; padding: 3px 8px; background: #e7efdf; color: #24523c; white-space: nowrap; }
+    .decision-pill.contact { background: var(--peach); color: #873d29; }
+    .example-footer { background: #f4f6ef; border-top: 1px solid #e2e8dc; border-radius: 0 0 17px 17px; padding: 13px 22px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 12px; }
+    .history-bar { display: flex; gap: 40px; align-items: center; border-top: 1px solid var(--line); padding: 25px 0; }
+    .history-label { font-size: 11px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); max-width: 130px; line-height: 1.8; }
+    .history-stat { display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
+    .history-stat strong { font-size: 31px; line-height: 1; font-weight: 550; letter-spacing: -.05em; }
+    .history-stat span { font-size: 12px; color: var(--muted); }
+    .history-link { margin-left: auto; font-size: 12px; white-space: nowrap; }
+    .announcement { background: var(--ink); color: #eef4e9; }
+    .announcement-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; padding-block: 23px; }
+    .announcement-date { font-size: 12px; font-weight: 600; letter-spacing: .05em; border: 1px solid #668576; border-radius: 6px; padding: 7px 11px; white-space: nowrap; }
+    .announcement strong { display: block; color: #f3f6ed; font-size: 15px; font-weight: 600; }
+    .announcement p { margin: 2px 0 0; font-size: 12px; color: #c4d9cd; }
+    .announcement a { color: #f3f6ed; font-size: 12px; white-space: nowrap; }
+    .section { padding: 76px 0; }
+    .section-alt { background: #f0f2e9; border-block: 1px solid var(--line); }
+    .section-white { background: var(--white); }
+    .section-intro { max-width: 730px; margin-bottom: 32px; }
+    .section-intro h2 { margin-bottom: 17px; }
+    .section-intro p { color: var(--muted); font-size: 15px; }
+    .split-section { display: grid; grid-template-columns: .82fr 1.18fr; gap: 70px; }
+    .split-section h2 { max-width: 370px; }
+    .body-copy p { font-size: 15px; }
+    .body-copy p:last-child { margin-bottom: 0; }
+    .welcome-note { border-left: 3px solid var(--green); padding-left: 19px; color: var(--ink); font-weight: 500; margin-top: 23px; }
+    .task-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: start; }
+    .task-layout h2 { margin-bottom: 20px; }
+    .task-layout p { font-size: 15px; }
+    .category-list { padding: 0; margin: 3px 0 0; list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid #cbd7c9; }
+    .category-list li { display: flex; flex-direction: column; gap: 12px; padding: 19px 12px 18px 0; border-bottom: 1px solid #cbd7c9; font-size: 12px; line-height: 1.4; color: var(--ink); min-height: 104px; }
+    .category-list .number { font-size: 10px; color: #687b6b; font-family: "SFMono-Regular",Consolas,monospace; }
+    .small-note { font-size: 12px !important; color: var(--muted); }
+    .task-detail { margin-top: 18px; }
+    .steps { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; gap: 25px; }
+    .steps li { border-top: 1px solid var(--line); padding-top: 19px; }
+    .step-number { width: 29px; height: 29px; background: var(--mint); color: var(--green-dark); border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; margin-bottom: 20px; }
+    .steps h3 { font-size: 15px; margin-bottom: 11px; }
+    .steps p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.8; }
+    .data-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 28px; }
+    .data-panel { border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); padding: 34px; }
+    .data-panel h2 { font-size: 1.9rem; margin-bottom: 21px; }
+    .data-panel p { font-size: 14px; }
+    .data-splits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 28px 0; padding: 20px 0; border-block: 1px solid var(--line); }
+    .data-splits div { display: flex; flex-direction: column; padding-left: 18px; border-left: 1px solid var(--line); }
+    .data-splits div:first-child { padding-left: 0; border-left: 0; }
+    .data-splits dt { color: var(--muted); font-size: 11px; margin-top: 7px; }
+    .data-splits dd { order: -1; margin: 0; color: var(--green); font-size: 32px; font-weight: 500; letter-spacing: -.06em; line-height: 1; }
+    .access-title { margin-top: 26px; margin-bottom: 12px; font-size: 15px; }
+    .resource-links { list-style: none; padding: 0; margin: 15px 0 0; }
+    .resource-links li { font-size: 12px; margin-top: 9px; }
+    .resource-links a { display: inline-flex; gap: 8px; align-items: baseline; text-decoration: none; }
+    .resource-links a:hover { text-decoration: underline; }
+    .score-card { border: 1px solid #d5e0d5; background: #f3f6ee; border-radius: 10px; padding: 15px 18px; margin: 0 0 11px; }
+    .score-card h3 { color: var(--green); font-size: 12px; margin-bottom: 7px; }
+    .score-card p { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.55; }
+    .score-final { background: var(--ink); border-color: var(--ink); }
+    .score-final h3 { color: #b8d7c2; }
+    .score-final p { color: #f0f5ec; }
+    .evaluation-copy { margin-top: 23px; }
+    .dates-top { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 26px; }
+    .dates-top .section-intro { margin: 0; max-width: 625px; }
+    .badge { display: inline-flex; align-items: center; color: #6d4d17; background: #f4ecd3; border: 1px solid #e9dfbd; border-radius: 30px; padding: 4px 10px; font-size: 10px; font-weight: 600; letter-spacing: .03em; white-space: nowrap; }
+    .date-tools { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin: 0 0 18px; }
+    .date-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .date-filter { font-size: 12px; border: 1px solid var(--line); background: var(--white); color: var(--text); padding: 7px 13px; border-radius: 30px; min-height: 36px; }
+    .date-filter:hover { border-color: var(--green); }
+    .date-filter[aria-pressed="true"] { color: var(--white); background: var(--green); border-color: var(--green); }
+    .date-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+    .timeline { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .timeline thead { background: #eef2e8; }
+    .timeline thead th { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 16px 22px; font-weight: 650; }
+    .timeline tbody th { text-align: left; white-space: nowrap; font-weight: 600; color: var(--ink); width: 22%; }
+    .timeline tbody td, .timeline tbody th { padding: 15px 22px; border-top: 1px solid #e4e9df; }
+    .timeline tbody tr:hover { background: #fbfcf6; }
+    .timeline tbody td:last-child { width: 16%; }
+    .table-type { display: inline-block; font-size: 10px; padding: 3px 9px; background: #eef1e8; color: #52663f; border-radius: 4px; white-space: nowrap; }
+    .table-type.travel { background: var(--peach); color:  #8b412c; }
+    .timeline .table-type.table-type--travel {background: #f9e4d9; color: #8b412c;}
+    .table-type.meeting { background: var(--blue-light); color: var(--blue); }
+    .table-subtext { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .dates-note { margin: 16px 0 0; max-width: 900px; font-size: 12px; color: var(--muted); }
+    .meeting-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .meeting-layout h2 { margin-bottom: 21px; }
+    .meeting-layout p { font-size: 15px; }
+    .meeting-list { list-style: none; padding: 0; margin: 0; }
+    .meeting-list li { padding: 19px 0; border-top: 1px solid #ccd8c8; display: grid; grid-template-columns: 28px 1fr; gap: 17px; align-items: start; }
+    .meeting-list li:last-child { border-bottom: 1px solid #ccd8c8; }
+    .meeting-number { font-size: 11px; font-family: "SFMono-Regular",Consolas,monospace; color: var(--green); padding-top: 1px; }
+    .meeting-list h3 { font-size: 15px; margin-bottom: 6px; }
+    .meeting-list p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.7; }
+    .travel { background: #f8ede4; border: 1px solid #ebdacb; border-radius: var(--radius); padding: 34px 38px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; }
+    .travel .eyebrow { color: #8c482d; }
+    .travel h2 { font-size: 2.1rem; margin-bottom: 17px; }
+    .travel p { font-size: 14px; }
+    .travel p:last-child { margin-bottom: 0; }
+    .travel-label { font-size: 11px; color: #86513a; display: inline-flex; gap: 7px; align-items: center; }
+    .travel-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #a96d45; }
+    .contact-section { padding-top: 0; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 66px; }
+    .contact-layout h2 { margin-bottom: 22px; }
+    .contact-layout p { font-size: 14px; }
+    .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 5px; display: flex; align-items: center; gap: 18px; margin: 0px 0px 10px; }
+    .contact-initial { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 14px; font-weight: 600; flex-shrink: 0; }
+    .contact-card strong { display: block; font-size: 15px; }
+    .contact-card span { display: block; font-size: 11px; color: var(--muted); }
+    .contact-card a { display: inline-block; font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+    .reading-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .reading-list li { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .reading-list a { display: flex; justify-content: space-between; gap: 22px; align-items: baseline; text-decoration: none; color: var(--ink); font-size: 13px; line-height: 1.5; }
+    .reading-list a:hover { color: var(--green); }
+    .reading-list a span:last-child { color: var(--green); }
+    .reading-list .reading-description { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .citation-note { font-size: 11px !important; color: var(--muted); margin-top: 18px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 25px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; color: var(--muted); }
+    .footer-inner strong { color: var(--green); font-size: 12px; }
+    .footer-links { display: flex; gap: 19px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--green); text-decoration: underline; }
+    @media (min-width: 1450px) { .hero { padding-top: 82px; } .hero-layout { padding-bottom: 72px; } }
+    @media (max-width: 1040px) {
+      .container { width: min(var(--width),calc(100% - 48px)); }
+      .site-nav { gap: 17px; font-size: 12px; }
+      .brand-subtitle { font-size: 9px; }
+      .hero-layout { gap: 40px; }
+      .hero h1 { font-size: 4.6rem; }
+      .example-body { padding: 24px 20px; }
+      .decision-pill { font-size: 9px; }
+      .history-bar { gap: 26px; }
+      .split-section, .task-layout, .meeting-layout, .contact-layout { gap: 36px; }
+      .steps { gap: 17px; }
+      .data-panel { padding: 27px; }
+    }
+    @media (max-width: 850px) {
+      .header-inner { flex-wrap: wrap; gap: 0; padding-block: 14px; min-height: 72px; }
+      .site-nav { width: 100%; flex-wrap: wrap; padding-top: 18px; padding-bottom: 5px; gap: 18px 24px; font-size: 13px; }
+      .js .nav-toggle { display: block; }
+      .js .site-nav { display: none; }
+      .js .site-nav.is-open { display: flex; }
+      .hero { padding-top: 43px; }
+      .hero-layout { gap: 30px; }
+      .hero h1 { font-size: 4.1rem; }
+      .hero-title { font-size: 1.15rem; }
+      .hero-description { font-size: 13px; }
+      .hero-meta { font-size: 12px; }
+      .example-text { font-size: 1.05rem; }
+      .decision-row { gap: 8px; }
+      .decision-pill { display: none; }
+      .example-footer { font-size: 9px; gap: 5px; padding-inline: 17px; }
+      .history-bar { gap: 24px; }
+      .history-label { max-width: 111px; font-size: 9px; }
+      .history-stat { display: block; }
+      .history-stat strong, .history-stat span { display: block; }
+      .history-stat span { font-size: 10px; margin-top: 6px; }
+      .history-link { font-size: 11px; }
+      .section { padding: 57px 0; }
+      .split-section { grid-template-columns: .8fr 1.2fr; }
+      .category-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .category-list li { min-height: 87px; gap: 7px; }
+      .steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px 24px; }
+      .data-grid { gap: 20px; }
+      .data-panel { padding: 23px; }
+      .data-panel h2 { font-size: 1.6rem; }
+      .data-panel p { font-size: 13px; }
+      .travel { gap: 29px; padding: 30px; }
+      .contact-section { padding-top: 0; }
+      .reading-list a { font-size: 12px; }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 92px; }
+      .container { width: calc(100% - 40px); }
+      .hero { padding-top: 36px; }
+      .hero-layout { grid-template-columns: 1fr; padding-bottom: 35px; gap: 35px; }
+      .hero h1 { font-size: clamp(3.8rem,15.5vw,5.5rem); margin-bottom: 19px; }
+      .hero h1 span { display: inline; margin-left: .02em; }
+      .hero-title { font-size: 1.25rem; max-width: 400px; }
+      .hero-description { font-size: 14px; max-width: 420px; }
+      .hero-meta { gap: 8px 16px; margin-block: 20px; font-size: 12px; }
+      .hero .eyebrow { font-size: 9px; }
+      .hero-footnote { max-width: 300px; }
+      .example-window { margin: 3px 7px 8px 0; transform: none; max-width: 500px; box-shadow: 7px 8px 0 -2px #e6ecde; }
+      .example-body { padding: 23px; }
+      .example-text { font-size: 1.22rem; }
+      .decision-pill { display: inline-block; font-size: 9px; }
+      .example-footer { font-size: 10px; padding-inline: 23px; }
+      .history-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; padding-block: 23px; }
+      .history-label { grid-column: 1 / -1; max-width: none; font-size: 10px; }
+      .history-stat { display: flex; gap: 9px; align-items: center; }
+      .history-stat strong { font-size: 30px; }
+      .history-stat span { font-size: 11px; margin: 0; max-width: 95px; white-space: normal; line-height: 1.4; }
+      .history-link { margin-left: 0; grid-column: 1 / -1; font-size: 12px; }
+      .announcement-inner { grid-template-columns: 1fr; gap: 12px; padding-block: 23px; }
+      .announcement-date { width: fit-content; font-size: 10px; }
+      .announcement strong { font-size: 16px; }
+      .announcement p { margin-top: 6px; font-size: 12px; max-width: 360px; }
+      .announcement a { width: fit-content; margin-top: 1px; }
+      .section { padding: 49px 0; }
+      .eyebrow { margin-bottom: 14px; font-size: 10px; }
+      h2 { font-size: 2rem; }
+      .split-section, .task-layout, .data-grid, .meeting-layout, .travel, .contact-layout { grid-template-columns: 1fr; gap: 25px; }
+      .split-section h2 { max-width: none; }
+      .body-copy p, .task-layout p, .meeting-layout p { font-size: 14px; }
+      .task-layout { gap: 21px; }
+      .category-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .category-list li { font-size: 11px; min-height: 89px; }
+      .steps { grid-template-columns: 1fr; gap: 0; }
+      .steps li { position: relative; padding: 20px 0 20px 48px; }
+      .step-number { position: absolute; left: 0; top: 20px; margin: 0; }
+      .steps h3 { margin: 4px 0 9px; font-size: 16px; }
+      .steps p { font-size: 13px; }
+      .data-panel { padding: 26px; }
+      .data-panel h2 { font-size: 1.9rem; }
+      .data-panel p { font-size: 14px; }
+      .dates-top { flex-direction: column; align-items: flex-start; gap: 13px; margin-bottom: 23px; }
+      .dates-top .section-intro p { font-size: 14px; margin-bottom: 0; }
+      .date-tools { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .date-filter { font-size: 11px; padding: 7px 11px; }
+      .date-count { font-size: 10px; }
+      .timeline { font-size: 12px; }
+      .timeline thead th { font-size: 9px; padding: 12px 13px; }
+      .timeline tbody th, .timeline tbody td { padding: 13px; }
+      .timeline tbody th { width: 30%; white-space: normal; font-size: 11px; }
+      .timeline thead th:last-child, .timeline tbody td:last-child { display: none; }
+      .table-subtext { font-size: 10px; }
+      .dates-note { font-size: 11px; }
+      .meeting-layout { gap: 28px; }
+      .meeting-list p { font-size: 13px; }
+      .meeting-list h3 { font-size: 16px; }
+      .travel { padding: 27px; gap: 19px; }
+      .travel h2 { font-size: 1.9rem; }
+      .contact-section { padding-top: 0; }
+      .contact-layout { gap: 40px; }
+      .reading-list a { font-size: 13px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 15px; }
+    }
+    @media (max-width: 370px) {
+      .container { width: calc(100% - 30px); }
+      .hero h1 { font-size: 3.55rem; }
+      .hero h1 span { display: block; margin-left: 0; }
+      .button { padding-inline: 14px; font-size: 12px; }
+      .example-body { padding-inline: 19px; }
+      .example-text { font-size: 1.12rem; }
+      .decision-row { flex-wrap: wrap; }
+      .decision-pill { display: none; }
+      .data-panel { padding: 22px; }
+      .category-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .travel { padding: 22px; }
+      .contact-card { padding: 18px; gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; font-size: 10pt; color: black; }
+      .container { width: 100%; }
+      .site-header { position: static; }
+      .site-nav, .nav-toggle, .date-tools, .skip-link, .hero .button-row, .footer-links { display: none !important; }
+      .section, .hero { padding-block: 25px; }
+      .hero h1 { font-size: 42pt; }
+      .example-window { box-shadow: none; transform: none; }
+      .hero-layout { gap: 25px; }
+      .section, .data-panel, .travel, .announcement { background: white; }
+      .announcement, .announcement strong, .announcement p, .announcement a { color: black; }
+      .announcement { border-block: 1px solid #bbb; }
+      .split-section, .task-layout, .meeting-layout { gap: 25px; }
+      h2, h3 { break-after: avoid; }
+      tr, .score-card, .contact-card { break-inside: avoid; }
+      #date-rows tr[hidden] { display: table-row !important; }
+      .table-wrap { overflow: visible; }
+      a { color: black; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" aria-label="MedExACT 2027 home">
+        <span><span class="brand-name">MedExACT <span>2027</span></span><span class="brand-subtitle">BioNLP Shared Task · ACL 2027</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#task">Task</a>
+        <a href="#data">Data</a>
+        <a href="#dates">Dates</a>
+        <a href="#meeting">Meeting</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://groups.google.com/g/medexact-acl2026">Get updates <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <h1 id="page-title">MedExACT <span>2027</span></h1>
+            <p class="hero-title">Medical Decision Extraction,<br>Analysis, and Classification Task</p>
+            <p class="hero-description">Develop methods to extract and classify medical decisions in clinical narratives. Compare results, share ideas, and help advance reliable clinical NLP.</p>
+            <div class="hero-meta">
+              <span class="meta-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Kyoto, Japan</span>
+              <span class="meta-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 11h16"/></svg>BioNLP · August 18–19, 2027</span>
+            </div>
+            <div class="button-row">
+              <a class="button button-primary" href="https://groups.google.com/g/medexact-acl2026">Join the mailing list <span aria-hidden="true">↗</span></a>
+              <a class="button" href="#task">Explore the task <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="example-window" aria-label="Illustration of extracting medical decisions from synthetic clinical text">
+            <div class="window-bar"><span>FROM NARRATIVE TO STRUCTURE</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="example-body">
+              <span class="small-label">Examples</span>
+              <blockquote class="example-text">... <mark>started oral furosemide</mark> ...<br>...<mark class="contact">follow up with cardiology</mark>...</blockquote>
+              <div class="transform-indicator"><span>Extract &amp; classify <span aria-hidden="true">↓</span></span></div>
+              <div class="decision-row"><span class="decision-number" aria-hidden="true">01</span><div class="decision-detail"><strong>Started oral furosemide.</strong><span>Decision category: Drug</span></div><span class="decision-pill" aria-hidden="true">Drug</span></div>
+              <div class="decision-row"><span class="decision-number" aria-hidden="true">02</span><div class="decision-detail"><strong>Follow up with cardiology in one week.</strong><span>Decision category: Contact related</span></div><span class="decision-pill contact" aria-hidden="true">Contact</span></div>
+            </div>
+            <div class="example-footer"><span>9 decision categories</span><span>MedDec benchmark</span></div>
+          </div>
+        </div>
+        <div class="history-bar" aria-label="Results of the 2026 edition">
+          <span class="history-label">Building on<br>MedExACT 2026</span>
+          <div class="history-stat"><strong>36</strong><span>international teams</span></div>
+          <div class="history-stat"><strong>130</strong><span>official submissions</span></div>
+          <a class="history-link" href="https://sites.google.com/view/medexact-acl2026">See the 2026 edition <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="announcement" aria-label="Participation announcement">
+      <div class="container announcement-inner">
+        <span class="announcement-date">01 JAN 2027</span>
+        <div><strong>Call for Participation</strong><p>The call for participation is planned for January 1. Team registration and the 2027 submission portal will be announced here and through the mailing list.</p></div>
+        <a href="#participate">How to participate <span aria-hidden="true">↓</span></a>
+      </div>
+    </aside>
+
+    <section class="section section-white" id="about" aria-labelledby="about-title">
+      <div class="container split-section">
+        <div><span class="eyebrow">About the shared task</span><h2 id="about-title">Understanding decisions documented in clinical care.</h2></div>
+        <div class="body-copy">
+          <p>MedExACT brings together researchers in natural language processing, machine learning, and clinical informatics to develop methods for extracting and classifying medical decisions from clinical narratives. Reliable extraction can support future research on clinical practice patterns and guideline concordance: how documented decisions align with or deviate from clinical guidelines. The 2027 edition continues our focus on accurate extraction, reproducible evaluation, and understanding where methods succeed or fail. The meeting will expand opportunities for scientific feedback, discussion, and mentoring.</p>
+          <p class="welcome-note">Teams from around the world are welcome, including students and researchers participating in a shared task <strong>for the first time</strong>.</p>
+        </div>
+      </div>
+
+    </section>
+    <section class="section section-alt" id="task" aria-labelledby="task-title">
+      <div class="container task-layout">
+        <div>
+          <span class="eyebrow">The research challenge</span>
+          <h2 id="task-title">Find the decision.<br>Assign its category.</h2>
+          <p>Given a discharge summary, a system must <strong>identify text spans that express medical decisions and assign each span a decision category.</strong> Systems return the character offsets and decision labels of the extracted spans.</p>
+          <a class="button" href="https://github.com/CLU-UML/MedDec">Explore the code ↗</a>
+          <a class="button" href="https://www.codabench.org/competitions/14800/">Prediction format and validation checks ↗</a>
+        </div>
+        <div>
+          <ol class="category-list" aria-label="The nine scored decision categories">
+            <li><span class="number" aria-hidden="true">01</span><span>Contact related</span></li>
+            <li><span class="number" aria-hidden="true">02</span><span>Gathering information</span></li>
+            <li><span class="number" aria-hidden="true">03</span><span>Defining problem</span></li>
+            <li><span class="number" aria-hidden="true">04</span><span>Treatment goal</span></li>
+            <li><span class="number" aria-hidden="true">05</span><span>Drug</span></li>
+            <li><span class="number" aria-hidden="true">06</span><span>Therapeutic procedure</span></li>
+            <li><span class="number" aria-hidden="true">07</span><span>Evaluating test result</span></li>
+            <li><span class="number" aria-hidden="true">08</span><span>Deferment</span></li>
+            <li><span class="number" aria-hidden="true">09</span><span>Advice and precaution</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="participate" aria-labelledby="participate-title">
+      <div class="container">
+        <div class="section-intro"><span class="eyebrow">Take part</span><h2 id="participate-title">Develop a system, share what you learn, and join a community.</h2></div>
+        <ol class="steps">
+          <li><span class="step-number" aria-hidden="true">1</span><h3>Stay informed</h3><p><a href="https://groups.google.com/g/medexact-acl2026">Join the mailing list</a> and register your team when the call opens in January 2027.</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3>Get data access</h3><p>Complete the required<a href="https://physionet.org/about/faqs/"> PhysioNet credentialing, training, and data-use agreements</a>.</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3>Build your system</h3><p>Use the training and validation materials, baseline code, and evaluation tools.</p></li>
+          <li><span class="step-number" aria-hidden="true">4</span><h3>Submit your work</h3><p>Submit predictions and a system paper describing methods, results, and limitations.</p></li>
+          <li><span class="step-number" aria-hidden="true">5</span><h3>Share &amp; discuss</h3><p>Present your work at BioNLP, exchange ideas, and discuss next steps with the community.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="data" aria-labelledby="data-title">
+      <div class="container data-grid">
+        <div class="data-panel">
+          <span class="eyebrow">Data &amp; access</span>
+          <h2 id="data-title">The MedDec benchmark</h2>
+          <p>The task uses <a href="https://aclanthology.org/2024.findings-acl.975/">MedDec</a>, an dataset containing <strong>451 expert-annotated discharge summaries</strong> and <strong>more than 56,000 medical decision spans</strong>, derived from the deidentified MIMIC-III database.</p>
+          <dl class="data-splits" aria-label="Discharge summaries in each data split">
+            <div><dt>Training</dt><dd>350</dd></div>
+            <div><dt>Validation</dt><dd>53</dd></div>
+            <div><dt>Test</dt><dd>48</dd></div>
+          </dl>
+          <p>The 2027 edition will continue using this benchmark. Test inputs were used in the previous edition; the gold test annotations have not been publicly released.</p>
+          <h3 class="access-title">Start the access process early.</h3>
+          <p>MedDec and MIMIC-III are restricted-access resources. Each team member who accesses the data must obtain individual authorization, complete the required training, and sign the applicable data-use agreements. The organizers can help you navigate the instructions.</p>
+          <ul class="resource-links">
+            <li><a href="https://physionet.org/content/meddec/1.0.0/"><span aria-hidden="true">↗</span> MedDec on PhysioNet</a></li>
+            <li><a href="https://physionet.org/content/mimiciii/1.4/"><span aria-hidden="true">↗</span> MIMIC-III on PhysioNet</a></li>
+            <li><a href="https://physionet.org/about/faqs/"><span aria-hidden="true">↗</span> Access and training guidance</a></li>
+          </ul>
+        </div>
+        <div class="data-panel" id="evaluation" aria-labelledby="evaluation-title">
+          <span class="eyebrow">Evaluation</span>
+          <h2 id="evaluation-title">Accuracy and robustness</h2>
+          <p>The evaluation builds on the 2026 protocol, combining overall extraction performance with performance across predefined subgroups.</p>
+          <div class="score-card"><h3>Base score</h3><p>(Span-level F1 + token-level F1) ÷ 2</p></div>
+          <div class="score-card"><h3>Worst-group score</h3><p>The lowest base score across predefined subgroups.</p></div>
+          <div class="score-card score-final"><h3>Ranking score</h3><p>(Base score + worst-group score) ÷ 2</p></div>
+          <p class="evaluation-copy">Subgroup analyses use sex, race, and patient language proficiency as protected variables. We will also report performance by decision category and provide subgroup counts to help interpret the results.</p>
+          <p class="small-note">The final 2027 scoring-code, subgroup definitions, and submission limits will be announced before the test phase.</p>
+          <ul class="resource-links"><li><a href="https://github.com/CLU-UML/MedDec"><span aria-hidden="true">↗</span> Baseline code and evaluation tools</a></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dates" aria-labelledby="dates-title">
+      <div class="container">
+        <div class="dates-top">
+          <div class="section-intro"><span class="eyebrow">Plan ahead</span><h2 id="dates-title">Important dates</h2><p>Task and paper deadlines will be finalized with the BioNLP chairs.</p></div>
+          <span class="badge">Preliminary 2027 schedule</span>
+        </div>
+        <div class="date-tools" hidden>
+          <div class="date-filters" role="group" aria-label="Filter the schedule">
+            <button class="date-filter" type="button" data-filter="all" aria-pressed="true">All dates</button>
+            <button class="date-filter" type="button" data-filter="task" aria-pressed="false">Task &amp; papers</button>
+            <button class="date-filter" type="button" data-filter="travel" aria-pressed="false">Travel support</button>
+            <button class="date-filter" type="button" data-filter="meeting" aria-pressed="false">Workshop</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="timeline">
+            <caption class="sr-only">Preliminary MedExACT 2027 schedule. Travel-support milestones are conditional on funding.</caption>
+            <thead><tr><th scope="col">2027 date</th><th scope="col">Milestone</th><th scope="col">Activity</th></tr></thead>
+            <tbody id="date-rows">
+              <tr data-kind="task"><th scope="row"><time datetime="2027-01-01">January 1</time></th><td>Call for participation</td><td><span class="table-type">Shared task</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-02-01">February 1</time></th><td>Training and validation sets release</td><td><span class="table-type">Shared task</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-03-15">May 5</time></th><td>Test set release</td><td><span class="table-type">Shared task</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-04-01">May 10</time></th><td>Prediction submission deadline</td><td><span class="table-type">Shared task</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-04-08">May 15</time></th><td>Results notification</td><td><span class="table-type">Shared task</span></td></tr>
+              <tr data-kind="travel"><th scope="row"><time datetime="2027-05-01">May 1</time></th><td>Travel-support applications open</td><td><span class="table-type table-type--travel">Travel support</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-04-25">June 1</time></th><td>System-paper submission deadline</td><td><span class="table-type">Papers</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-05-22">June 15</time></th><td>Paper acceptance notification</td><td><span class="table-type">Papers</span></td></tr>
+              <tr data-kind="travel"><th scope="row"><time datetime="2027-06-01">June 15</time></th><td>Travel-support application deadline</td><td><span class="table-type table-type--travel">Travel support</span></td></tr>
+              <tr data-kind="task"><th scope="row"><time datetime="2027-06-12">July 1</time></th><td>Camera-ready papers due</td><td><span class="table-type">Papers</span></td></tr>
+              <tr data-kind="travel"><th scope="row"><time datetime="2027-06-15">July 1</time></th><td>Conditional travel-support selection notices</td><td><span class="table-type table-type--travel">Travel support</span></td></tr>
+              <tr data-kind="meeting"><th scope="row"><time datetime="2027-08-18">August 18–19</time></th><td>BioNLP workshop<span class="table-subtext">Specific MedExACT sessions to be confirmed</span></td><td><span class="table-type meeting">Workshop</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dates-note">All dates above are preliminary. Paper formatting, submission instructions, and deadline time zones will follow ACL/BioNLP.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="meeting" aria-labelledby="meeting-title">
+      <div class="container meeting-layout">
+        <div>
+          <span class="eyebrow">The scientific meeting</span>
+          <h2 id="meeting-title">Meet us at BioNLP.</h2>
+          <p>The MedExACT will bring teams together to examine their results and learn from one another through presentations, feedback, and discussion.</p>
+          <p>We plan to invite the <strong>top three teams</strong> to give featured talks, with poster opportunities for other teams, subject to the final BioNLP program.</p>
+          <p class="small-note">Discussion will include lessons from methods across the performance range, including negative results. The specific session schedule will be confirmed with the workshop chairs.</p>
+        </div>
+        <ol class="meeting-list">
+          <li><span class="meeting-number" aria-hidden="true">01</span><div><h3>Task overview &amp; comparative results</h3><p>Explore the participating methods, evaluation results, and methodological lessons.</p></div></li>
+          <li><span class="meeting-number" aria-hidden="true">02</span><div><h3>Team presentations</h3><p>Hear about individual approaches and discuss the evidence behind their results.</p></div></li>
+          <li><span class="meeting-number" aria-hidden="true">03</span><div><h3>Posters, feedback &amp; mentoring</h3><p>Exchange ideas with clinical and computational researchers and other participating teams.</p></div></li>
+          <li><span class="meeting-number" aria-hidden="true">04</span><div><h3>Limitations &amp; next steps</h3><p>Identify open methodological questions and priorities for future research.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="travel" aria-labelledby="travel-title">
+      <div class="container">
+        <div class="travel">
+          <div><span class="eyebrow">Broadening participation</span><h2 id="travel-title">Travel support</h2><span class="travel-label">Funding being sought</span></div>
+          <div>
+            <p>We are seeking funding to provide 5-8 <strong>partial travel assistance for students, postdoctoral researchers, and early-career investigators</strong> participating in MedExACT. Selection will consider financial need and opportunities to broaden participation across institutions and regions. <strong>Travel assistance will be considered independently of leaderboard ranking.</strong> Award amounts, eligible expenses, and application instructions will be announced once funding and terms are confirmed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div>
+          <span class="eyebrow">People &amp; questions</span>
+          <h2 id="contact-title">Stay connected.</h2>
+          <p>MedExACT 2027 is led by the following organizers, in coordination with the BioNLP workshop chairs.</p>
+          <div class="contact-card">
+            <div><strong>Hadi Amiri</strong><span>UMass Lowell</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Mitra Mohtarami</strong><span>Anselm College</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Adrian Wong</strong><span>BIDMC</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Leo A. Celi</strong><span>MIT</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Hadi Amiri</strong><span>UMass Lowell</span></div>
+          </div>
+          <a class="button button-primary" href="https://groups.google.com/g/medexact-acl2026">Join the mailing list <span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <span class="eyebrow">Read, build, explore</span>
+          <h2>Resources</h2>
+          <ul class="reading-list">
+            <li><a href="https://aclanthology.org/2024.findings-acl.975/"><span>MedDec: A Dataset for Extracting Medical Decisions from Discharge Summaries</span><span aria-hidden="true">↗</span></a><div class="reading-description">Elgaar et al. · Findings of ACL 2024</div></li>
+            <li><a href="https://physionet.org/content/meddec/1.0.0/"><span>MedDec dataset &amp; citation information</span><span aria-hidden="true">↗</span></a><div class="reading-description">PhysioNet · Restricted-access resource</div></li>
+            <li><a href="https://github.com/CLU-UML/MedDec"><span>Code, baselines &amp; evaluation tools</span><span aria-hidden="true">↗</span></a><div class="reading-description">The existing MedDec repository</div></li>
+            <li><a href="https://sites.google.com/view/medexact-acl2026"><span>MedExACT 2026 website</span><span aria-hidden="true">↗</span></a><div class="reading-description">Explore the previous edition</div></li>
+            <li><a href="https://www.codabench.org/competitions/14800/"><span>MedExACT 2026 results archive</span><span aria-hidden="true">↗</span></a><div class="reading-description">Previous competition results on Codabench</div></li>
+          </ul>
+          <p class="citation-note"><strong>Please cite the <a href="https://aclanthology.org/2024.findings-acl.975/"> MedDec paper</a> and <a href="https://physionet.org/content/meddec/1.0.0/"> dataset</a> when using these resources</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><div><strong>MedExACT 2027</strong> <span aria-hidden="true">·</span> BioNLP Shared Task at ACL <span aria-hidden="true">·</span> Kyoto, Japan</div><div class="footer-links"><a href="#main">Back to top ↑</a><a href="https://2027.aclweb.org/program/workshops/">ACL 2027 workshops ↗</a></div></div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+
+      function closeMenu() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') === 'true';
+        nav.classList.toggle('is-open', !open);
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+
+      var dateTools = document.querySelector('.date-tools');
+      var filters = document.querySelectorAll('.date-filter');
+      var rows = document.querySelectorAll('#date-rows tr');
+      var count = document.querySelector('.date-count');
+      dateTools.hidden = false;
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var kind = button.getAttribute('data-filter');
+          var visible = 0;
+          filters.forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === button));
+          });
+          rows.forEach(function (row) {
+            var show = kind === 'all' || row.getAttribute('data-kind') === kind;
+            row.hidden = !show;
+            if (show) visible += 1;
+          });
+          count.textContent = visible + (visible === 1 ? ' milestone' : ' milestones');
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
