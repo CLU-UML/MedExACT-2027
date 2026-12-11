@@ -136,7 +136,7 @@
     .data-panel { border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); padding: 34px; }
     .data-panel h2 { font-size: 1.9rem; margin-bottom: 21px; }
     .data-panel p { font-size: 14px; }
-    .data-splits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 28px 0; padding: 20px 0; border-block: 1px solid var(--line); }
+    .data-splits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 28px 0; padding: 20px 0; border-block: 1px solid var(--line); }
     .data-splits div { display: flex; flex-direction: column; padding-left: 18px; border-left: 1px solid var(--line); }
     .data-splits div:first-child { padding-left: 0; border-left: 0; }
     .data-splits dt { color: var(--muted); font-size: 11px; margin-top: 7px; }
@@ -196,7 +196,7 @@
     .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 66px; }
     .contact-layout h2 { margin-bottom: 22px; }
     .contact-layout p { font-size: 14px; }
-    .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 5px; display: flex; align-items: center; gap: 18px; margin: 0px 0px 10px; }
+    .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 2px; display: flex; align-items: center; gap: 18px; margin: 0px 0px 2px; }
     .contact-initial { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 14px; font-weight: 600; flex-shrink: 0; }
     .contact-card strong { display: block; font-size: 15px; }
     .contact-card span { display: block; font-size: 11px; color: var(--muted); }
@@ -410,8 +410,8 @@
               <span class="small-label">Examples</span>
               <blockquote class="example-text">... <mark>started oral furosemide</mark> ...<br>...<mark class="contact">follow up with cardiology</mark>...</blockquote>
               <div class="transform-indicator"><span>Extract &amp; classify <span aria-hidden="true">↓</span></span></div>
-              <div class="decision-row"><span class="decision-number" aria-hidden="true">01</span><div class="decision-detail"><strong>Started oral furosemide.</strong><span>Decision category: Drug</span></div><span class="decision-pill" aria-hidden="true">Drug</span></div>
-              <div class="decision-row"><span class="decision-number" aria-hidden="true">02</span><div class="decision-detail"><strong>Follow up with cardiology in one week.</strong><span>Decision category: Contact related</span></div><span class="decision-pill contact" aria-hidden="true">Contact</span></div>
+              <div class="decision-row"><span class="decision-number" aria-hidden="true">01</span><div class="decision-detail"><strong>Started oral furosemide</strong><span>Decision category: Drug</span></div><span class="decision-pill" aria-hidden="true">Drug</span></div>
+              <div class="decision-row"><span class="decision-number" aria-hidden="true">02</span><div class="decision-detail"><strong>Follow up with cardiology</strong><span>Decision category: Contact related</span></div><span class="decision-pill contact" aria-hidden="true">Contact</span></div>
             </div>
             <div class="example-footer"><span>9 decision categories</span><span>MedDec benchmark</span></div>
           </div>
@@ -488,9 +488,10 @@
           <h2 id="data-title">The MedDec benchmark</h2>
           <p>The task uses <a href="https://aclanthology.org/2024.findings-acl.975/">MedDec</a>, an dataset containing <strong>451 expert-annotated discharge summaries</strong> and <strong>more than 56,000 medical decision spans</strong>, derived from the deidentified MIMIC-III database.</p>
           <dl class="data-splits" aria-label="Discharge summaries in each data split">
-            <div><dt>Training</dt><dd>350</dd></div>
-            <div><dt>Validation</dt><dd>53</dd></div>
-            <div><dt>Test</dt><dd>48</dd></div>
+            <div><dt>Training notes</dt><dd>350</dd></div>
+            <div><dt>Validation notes</dt><dd>53</dd></div>
+            <div><dt>Test notes</dt><dd>48</dd></div>
+            <div><dt>Decision spans</dt><dd>> 56k</dd></div>
           </dl>
           <p>The 2027 edition will continue using this benchmark. Test inputs were used in the previous edition; the gold test annotations have not been publicly released.</p>
           <h3 class="access-title">Start the access process early.</h3>
@@ -503,12 +504,12 @@
         </div>
         <div class="data-panel" id="evaluation" aria-labelledby="evaluation-title">
           <span class="eyebrow">Evaluation</span>
-          <h2 id="evaluation-title">Accuracy and robustness</h2>
+          <h2 id="evaluation-title">Efficacy and robustness</h2>
           <p>The evaluation builds on the 2026 protocol, combining overall extraction performance with performance across predefined subgroups.</p>
           <div class="score-card"><h3>Base score</h3><p>(Span-level F1 + token-level F1) ÷ 2</p></div>
           <div class="score-card"><h3>Worst-group score</h3><p>The lowest base score across predefined subgroups.</p></div>
           <div class="score-card score-final"><h3>Ranking score</h3><p>(Base score + worst-group score) ÷ 2</p></div>
-          <p class="evaluation-copy">Subgroup analyses use sex, race, and patient language proficiency as protected variables. We will also report performance by decision category and provide subgroup counts to help interpret the results.</p>
+          <p class="evaluation-copy">Subgroup analyses use <strong>patient sex, race, and language proficiency</strong> as protected variables. We will also report performance by decision category and provide subgroup counts to help interpret the results.</p>
           <p class="small-note">The final 2027 scoring-code, subgroup definitions, and submission limits will be announced before the test phase.</p>
           <ul class="resource-links"><li><a href="https://github.com/CLU-UML/MedDec"><span aria-hidden="true">↗</span> Baseline code and evaluation tools</a></li></ul>
         </div>
@@ -576,7 +577,7 @@
         <div class="travel">
           <div><span class="eyebrow">Broadening participation</span><h2 id="travel-title">Travel support</h2><span class="travel-label">Funding being sought</span></div>
           <div>
-            <p>We are seeking funding to provide 5-8 <strong>partial travel assistance for students, postdoctoral researchers, and early-career investigators</strong> participating in MedExACT. Selection will consider financial need and opportunities to broaden participation across institutions and regions. <strong>Travel assistance will be considered independently of leaderboard ranking.</strong> Award amounts, eligible expenses, and application instructions will be announced once funding and terms are confirmed.</p>
+            <p>We are seeking funding to provide <strong>partial travel assistance for 5-8 students, postdoctoral researchers, and early-career investigators</strong> participating in MedExACT. Selection will consider financial need and opportunities to broaden participation across institutions and regions. <strong>Travel assistance will be considered independently of leaderboard ranking.</strong> Award amounts, eligible expenses, and application instructions will be announced once funding and terms are confirmed.</p>
           </div>
         </div>
       </div>
@@ -589,19 +590,25 @@
           <h2 id="contact-title">Stay connected.</h2>
           <p>MedExACT 2027 is led by the following organizers, in coordination with the BioNLP workshop chairs.</p>
           <div class="contact-card">
-            <div><strong>Hadi Amiri</strong><span>UMass Lowell</span></div>
+            <div><strong>Hoang Bach Nguyen, BSc</strong><span>UMass Lowell</span></div>
           </div>
           <div class="contact-card">
-            <div><strong>Mitra Mohtarami</strong><span>Anselm College</span></div>
+            <div><strong>Roshni Tayal, MSc</strong><span>UMass Lowell</span></div>
           </div>
           <div class="contact-card">
-            <div><strong>Adrian Wong</strong><span>BIDMC</span></div>
+            <div><strong>Jiali Cheng, PhD</strong><span>UMass Lowell</span></div>
           </div>
           <div class="contact-card">
-            <div><strong>Leo A. Celi</strong><span>MIT</span></div>
+            <div><strong>Mitra Mohtarami, PhD</strong><span>Anselm College</span></div>
           </div>
           <div class="contact-card">
-            <div><strong>Hadi Amiri</strong><span>UMass Lowell</span></div>
+            <div><strong>Adrian Wong, PharmD</strong><span>BIDMC</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Leo A. Celi, MD</strong><span>MIT</span></div>
+          </div>
+          <div class="contact-card">
+            <div><strong>Hadi Amiri, PhD</strong><span>UMass Lowell</span></div>
           </div>
           <a class="button button-primary" href="https://groups.google.com/g/medexact-acl2026">Join the mailing list <span aria-hidden="true">↗</span></a>
         </div>
