@@ -165,9 +165,9 @@
     .table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
     .timeline { width: 100%; border-collapse: collapse; font-size: 13px; }
     .timeline thead { background: #eef2e8; }
-    .timeline thead th { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 16px 22px; font-weight: 650; }
+    .timeline thead th { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 5px 5px; font-weight: 650; }
     .timeline tbody th { text-align: left; white-space: nowrap; font-weight: 600; color: var(--ink); width: 22%; }
-    .timeline tbody td, .timeline tbody th { padding: 15px 22px; border-top: 1px solid #e4e9df; }
+    .timeline tbody td, .timeline tbody th { padding: 5px 5px; border-top: 1px solid #e4e9df; }
     .timeline tbody tr:hover { background: #fbfcf6; }
     .timeline tbody td:last-child { width: 16%; }
     .table-type { display: inline-block; font-size: 10px; padding: 3px 9px; background: #eef1e8; color: #52663f; border-radius: 4px; white-space: nowrap; }
@@ -388,7 +388,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="page-title">
+    <section class="hero" aria-labelledby="page-title" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="hero-layout">
           <div>
@@ -433,14 +433,6 @@
       </div>
     </aside>
 
-    <section class="section section-white" id="about" aria-labelledby="about-title">
-      <div class="container split-section">
-        <div><span class="eyebrow">About the shared task</span><h2 id="about-title">Understanding decisions documented in clinical care.</h2></div>
-        <div class="body-copy">
-          <p>MedExACT brings together researchers in natural language processing, machine learning, and clinical informatics to develop methods for extracting and classifying medical decisions from clinical narratives. Reliable extraction can support future research on clinical practice patterns and guideline concordance: how documented decisions align with or deviate from clinical guidelines. The 2027 edition continues our focus on accurate extraction, reproducible evaluation, and understanding where methods succeed or fail. The meeting will expand opportunities for scientific feedback, discussion, and mentoring.</p>
-          <p class="welcome-note">Teams from around the world are welcome, including students and researchers participating in a shared task <strong>for the first time</strong>.</p>
-        </div>
-      </div>
 
     </section>
     <section class="section section-alt" id="task" aria-labelledby="task-title">
@@ -465,19 +457,6 @@
             <li><span class="number" aria-hidden="true">09</span><span>Advice and precaution</span></li>
           </ol>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="participate" aria-labelledby="participate-title">
-      <div class="container">
-        <div class="section-intro"><span class="eyebrow">Take part</span><h2 id="participate-title">Develop a system, share what you learn, and join a community.</h2></div>
-        <ol class="steps">
-          <li><span class="step-number" aria-hidden="true">1</span><h3>Stay informed</h3><p><a href="https://groups.google.com/g/medexact-acl2026">Join the mailing list</a> and register your team when the call opens in January 2027.</p></li>
-          <li><span class="step-number" aria-hidden="true">2</span><h3>Get data access</h3><p>Complete the required<a href="https://physionet.org/about/faqs/"> PhysioNet credentialing, training, and data-use agreements</a>.</p></li>
-          <li><span class="step-number" aria-hidden="true">3</span><h3>Build your system</h3><p>Use the training and validation materials, baseline code, and evaluation tools.</p></li>
-          <li><span class="step-number" aria-hidden="true">4</span><h3>Submit your work</h3><p>Submit predictions and a system paper describing methods, results, and limitations.</p></li>
-          <li><span class="step-number" aria-hidden="true">5</span><h3>Share &amp; discuss</h3><p>Present your work at BioNLP, exchange ideas, and discuss next steps with the community.</p></li>
-        </ol>
       </div>
     </section>
 
@@ -551,8 +530,10 @@
           </table>
         </div>
         <p class="dates-note">All dates above are preliminary. Paper formatting, submission instructions, and deadline time zones will follow ACL/BioNLP.</p>
-      </div>
+        <p class="dates-note"><strong>Travel support</strong>: We are seeking funding to provide <strong>partial travel assistance for 5-8 students, postdoctoral researchers, and early-career investigators</strong> participating in MedExACT. Selection will consider financial need and opportunities to broaden participation across institutions and regions.</p>
+          </div>
     </section>
+
 
     <section class="section section-alt" id="meeting" aria-labelledby="meeting-title">
       <div class="container meeting-layout">
@@ -566,22 +547,13 @@
         <ol class="meeting-list">
           <li><span class="meeting-number" aria-hidden="true">01</span><div><h3>Task overview &amp; comparative results</h3><p>Explore the participating methods, evaluation results, and methodological lessons.</p></div></li>
           <li><span class="meeting-number" aria-hidden="true">02</span><div><h3>Team presentations</h3><p>Hear about individual approaches and discuss the evidence behind their results.</p></div></li>
-          <li><span class="meeting-number" aria-hidden="true">03</span><div><h3>Posters, feedback &amp; mentoring</h3><p>Exchange ideas with clinical and computational researchers and other participating teams.</p></div></li>
-          <li><span class="meeting-number" aria-hidden="true">04</span><div><h3>Limitations &amp; next steps</h3><p>Identify open methodological questions and priorities for future research.</p></div></li>
+          <li><span class="meeting-number" aria-hidden="true">03</span><div><h3>Posters &amp; feedback </h3><p>Exchange ideas with clinical and computational researchers and other participating teams.</p></div></li>
+          <li><span class="meeting-number" aria-hidden="true">04</span><div><h3>Next steps</h3><p>Identify open methodological questions and priorities for future research.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" id="travel" aria-labelledby="travel-title">
-      <div class="container">
-        <div class="travel">
-          <div><span class="eyebrow">Broadening participation</span><h2 id="travel-title">Travel support</h2><span class="travel-label">Funding being sought</span></div>
-          <div>
-            <p>We are seeking funding to provide <strong>partial travel assistance for 5-8 students, postdoctoral researchers, and early-career investigators</strong> participating in MedExACT. Selection will consider financial need and opportunities to broaden participation across institutions and regions. <strong>Travel assistance will be considered independently of leaderboard ranking.</strong> Award amounts, eligible expenses, and application instructions will be announced once funding and terms are confirmed.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+
 
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
